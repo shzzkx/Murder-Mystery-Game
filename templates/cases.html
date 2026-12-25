@@ -1,0 +1,10 @@
+{% extends "layout.html" %}
+{% block title %}Choose a case{% endblock %}
+{% block main %}
+<h2>Which case will you solve?</h2>
+<form method="post" action="/cases" class="opt_3">
+    {% for key, case in cases.items() %}
+    <button type="submit" name="case" value="{{ key }}">{{ case.title }}</button>
+    {% endfor %}
+</form>
+{% endblock %}

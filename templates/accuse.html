@@ -1,0 +1,10 @@
+{% extends "layout.html" %}
+{% block title %}Final Accusation{% endblock %}
+{% block main %}
+<h2>Choose your {{ step }}:</h2>
+<form method="post" class="opt_3">
+    {% for choice in choices %}
+    <button type="submit" name="pick" value="{{ choice }}">The {{ choice | lower }}.</button>
+    {% endfor %}
+</form>
+{% endblock %}
