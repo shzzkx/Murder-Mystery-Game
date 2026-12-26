@@ -1,0 +1,3 @@
+<div class="swl cards">
+    {% for n in cards %}<div class="img-container {{ n | lower | replace(' ', '-') }}"><h3>{{ n }}</h3></div>{% endfor %}
+</div>

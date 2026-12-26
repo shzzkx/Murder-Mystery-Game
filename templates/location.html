@@ -1,19 +1,18 @@
 {% extends "layout.html" %}
-
-{% block title %}
-    {{ name }}
-{% endblock %}
-
-
+{% from "box.html" import box %}
+{% block title %}{{ name }}{% endblock %}
 {% block main %}
-
-    <h2>{{ desc }}</h2>
-    <form method="post" action="/location" class="loc">
-            <button class="left" type="submit" name="option" value="1" href="/response">{{ opt_1 }}</button>
-            <button class="right" type="submit" name="option" value="2" href="/response">{{ opt_2 }}</button>
-            <button class="left" type="submit" name="option" value="3" href="/location-change">Go to another room.</button>
-            <button class="right" type="submit" name="option" value="4" href="/accuse-suspect">Make your final accusation.</button>
-        </div>
-    </form>
-
+{% include "hud.html" %}
+<div class="hud right"><a href="/location-change">Change room</a><a href="/accuse/suspect">Accuse</a></div>
+<div class="stage">
+    <div class="room" {% if image %}style="background-image: url('{{ image }}')"{% endif %}>
+        {% for s in spots %}
+        <button type="button" class="spot {{ 'outline' if s.outline }}" value="{{ s.option }}" title="{{ s.label }}" aria-label="{{ s.label }}"
+                style="left:{{ s.box[0] }}%; top:{{ s.box[1] }}%; width:{{ s.box[2] }}%; height:{{ s.box[3] }}%">
+            {% if s.image %}<img src="/static/{{ s.image }}" alt="{{ s.alt }}">{% elif s.outline %}{{ s.label }}{% endif %}
+        </button>
+        {% endfor %}
+    </div>
+</div>
+{{ box(pages) }}
 {% endblock %}

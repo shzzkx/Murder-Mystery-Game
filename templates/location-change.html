@@ -1,10 +1,12 @@
 {% extends "layout.html" %}
-{% block title %}Entered{% endblock %}
+{% from "box.html" import box %}
+{% block title %}Change room{% endblock %}
 {% block main %}
-<h2>Which location would you like to move to?</h2>
-<form method="post" action="/location-change" class="opt_3">
-    {% for room in rooms %}
-    <button type="submit" name="location" value="{{ room.id }}">The {{ room.location | lower }}.</button>
-    {% endfor %}
+{% include "hud.html" %}
+<div class="hud right"><a href="/accuse/suspect">Accuse</a></div>
+{% call box(["Which location would you like to move to?"]) %}
+<form method="post" action="/location-change">
+    {% for room in rooms %}<button type="submit" name="location" value="{{ room.id }}">The {{ room.location | lower }}.</button>{% endfor %}
 </form>
+{% endcall %}
 {% endblock %}

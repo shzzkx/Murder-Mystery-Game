@@ -1,14 +1,6 @@
 {% extends "layout.html" %}
-
-{% block title %}
-    Error
-{% endblock %}
-
-
+{% from "box.html" import box %}
+{% block title %}Error{% endblock %}
 {% block main %}
-
-    <h2>{{ error_message }}</h2>
-    <h3>Try again?</h3>
-    <h3 class="arrow"><a href={{ redirect_link }}>&larr;</a></h3>
-
+{{ box([error_message], redirect_link) }}
 {% endblock %}

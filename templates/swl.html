@@ -1,18 +1,7 @@
 {% extends "layout.html" %}
+{% from "box.html" import box %}
 {% block title %}Suspects, Weapons, Locations{% endblock %}
 {% block main %}
-{% macro card(name) %}<div class="img-container {{ name | lower | replace(' ', '-') }}"><h3>{{ name }}</h3></div>{% endmacro %}
-<div class="swl">
-    <div class="locations_container">
-        <h2>Locations</h2>
-        <div class="locations">{% for n in locations %}{{ card(n) }}{% endfor %}</div>
-    </div>
-    <div class="suspects_weapons">
-        <h2>Suspects</h2>
-        <div class="suspects">{% for n in case.suspects %}{{ card(n) }}{% endfor %}</div>
-        <h2>Weapons</h2>
-        <div class="weapons">{% for n in case.weapons %}{{ card(n) }}{% endfor %}</div>
-    </div>
-</div>
-<h3 class="arrow"><a href="/entered">&rarr;</a></h3>
+<div class="above">{% include "grid.html" %}</div>
+{{ box(["Suspects, Weapons, Locations"], "/entered") }}
 {% endblock %}

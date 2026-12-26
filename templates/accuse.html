@@ -1,10 +1,10 @@
 {% extends "layout.html" %}
+{% from "box.html" import box %}
 {% block title %}Final Accusation{% endblock %}
 {% block main %}
-<h2>Choose your {{ step }}:</h2>
-<form method="post" class="opt_3">
-    {% for choice in choices %}
-    <button type="submit" name="pick" value="{{ choice }}">The {{ choice | lower }}.</button>
-    {% endfor %}
+{% call box(["Choose your " ~ step ~ ":"]) %}
+<form method="post">
+    {% for choice in choices %}<button type="submit" name="pick" value="{{ choice }}">The {{ choice | lower }}.</button>{% endfor %}
 </form>
+{% endcall %}
 {% endblock %}

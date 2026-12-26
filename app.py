@@ -1,18 +1,16 @@
 import os
-
 import sqlite3
 from contextlib import closing
-from flask import Flask, redirect, render_template, request, session
+
+from flask import Flask, redirect, render_template, request, session, url_for
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY") or os.urandom(24)
-
 DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "info.db")
 
 
 class Database:
     def execute(self, query, *args):
-        """Run a SELECT query and return the rows as a list of dictionaries."""
         with closing(sqlite3.connect(DB_PATH)) as connection:
             connection.row_factory = sqlite3.Row
             return [dict(row) for row in connection.execute(query, args)]
@@ -111,53 +109,75 @@ def location_change():
         if room_id not in [r["id"] for r in rooms()]:
             return fail("/location-change")
         session["location_id"] = room_id
-        session["just_entered"] = True
         return redirect("/location")
     return render_template("location-change.html", rooms=rooms())
 
 
-@app.route("/location", methods=["GET", "POST"])
+INTRO = "Click on items around the room to discover clues!"
+
+# Clickable areas as % of the picture: left, top, width, height
+SPOTS = {
+    "foyer": [
+        {"box": (22, 45, 10, 40), "image": "butler.svg", "alt": "Butler"},
+        {"box": (80.5, 32, 4.5, 45)},
+    ],
+}
+# Used until a room has its own art and positions
+DEFAULT_SPOTS = [{"box": (15, 40, 25, 22), "outline": True},
+                 {"box": (60, 40, 25, 22), "outline": True}]
+
+
+def room_image(slug):
+    for ext in ("jpeg", "jpg", "png"):
+        if os.path.exists(os.path.join(app.static_folder, "rooms", f"{slug}.{ext}")):
+            return url_for("static", filename=f"rooms/{slug}.{ext}")
+
+
+@app.context_processor
+def cards():
+    case = current_case()
+    if not case:
+        return {}
+    names = [r["location"] for r in rooms()] + case["suspects"] + case["weapons"]
+    return {"cards": names}
+
+
+@app.route("/location")
 def location():
     room = current_room()
     if not room:
         return redirect("/location-change")
 
-    if request.method == "POST":
-        choice = request.form.get("option", type=int)
-        if choice == 3:
-            return redirect("/location-change")
-        if choice == 4:
-            return redirect("/accuse/suspect")
-        if choice not in (1, 2):
-            return fail("/location")
+    slug = room["location"].lower().replace(" ", "-")
+    pages = [f"You enter the {room['location'].lower()}. {room['description']}"]
+    visited = session.get("visited", [])
+    if room["id"] not in visited:
+        pages.append(INTRO)
+        session["visited"] = visited + [room["id"]]
 
-        text = room[f"response_{choice}"]
-        if session["case"] == "mansion":
-            spot = (room["id"], choice)
-            if spot == GUN_SPOT:
-                if session.get("has_gun"):
-                    text = GUN_AGAIN
-                session["has_gun"] = True
-            elif spot == LOCKED_SPOT and session.get("has_gun"):
-                text = GUN_USE
-        session["response"] = text
-        session["just_entered"] = False
-        return redirect("/response")
-
-    name = room["location"].lower()
-    if session.get("just_entered", True):
-        desc = f"You enter the {name}. {room['description']}"
-    else:
-        desc = f"You're still in the {name}."
-    return render_template("location.html", name=room["location"], desc=desc,
-                           opt_1=room["option_1"], opt_2=room["option_2"])
+    spots = [dict(spot, option=n, label=room[f"option_{n}"])
+             for n, spot in enumerate(SPOTS.get(slug, DEFAULT_SPOTS), 1)]
+    return render_template("location.html", name=room["location"], pages=pages,
+                           spots=spots, image=room_image(slug))
 
 
-@app.route("/response")
-def response():
-    if "response" not in session:
-        return redirect("/location-change")
-    return render_template("response.html", response=session["response"])
+@app.route("/clue", methods=["POST"])
+def clue():
+    room = current_room()
+    choice = request.form.get("option", type=int)
+    if not room or choice not in (1, 2):
+        return {"text": "Something went wrong."}, 400
+
+    text = room[f"response_{choice}"]
+    if session["case"] == "mansion":
+        spot = (room["id"], choice)
+        if spot == GUN_SPOT:
+            if session.get("has_gun"):
+                text = GUN_AGAIN
+            session["has_gun"] = True
+        elif spot == LOCKED_SPOT and session.get("has_gun"):
+            text = GUN_USE
+    return {"text": text}
 
 
 @app.route("/accuse/<step>", methods=["GET", "POST"])

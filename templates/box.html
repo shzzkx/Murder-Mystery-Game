@@ -1,0 +1,7 @@
+{% macro box(pages, next=None) %}
+<div id="box" class="box" aria-live="polite" {% if next %}data-next="{{ next }}"{% endif %} {% if caller %}data-menu{% endif %}>
+    {% for text in pages %}<p class="page">{{ text }}</p>{% endfor %}
+    {% if caller %}{{ caller() }}{% endif %}
+    <button type="button" id="next" aria-label="Next">&#9654;</button>
+</div>
+{% endmacro %}

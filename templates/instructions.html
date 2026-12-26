@@ -1,15 +1,9 @@
 {% extends "layout.html" %}
-
-{% block title %}
-    Instructions
-{% endblock %}
-
-
+{% from "box.html" import box %}
+{% block title %}Instructions{% endblock %}
 {% block main %}
-
-    <h2>There are 3 suspects, 3 weapons, and 3 possible locations where the murder was committed.</h2>
-    <h2>At the time of the murder, each suspect had one weapon in one location, but only one of them actually killed someone.</h2>
-    <h2>You must figure out which suspect-weapon-location combination is correct!</h2>
-    <h3 class="arrow"><a href="/cases">&rarr;</a></h3>
-
+{{ box([
+    "There are 3 suspects, 3 weapons, and 3 possible locations where the murder was committed.",
+    "At the time of the murder, each suspect had one weapon in one location, but only one of them actually killed someone.",
+    "You must figure out which suspect-weapon-location combination is correct!"], "/cases") }}
 {% endblock %}
