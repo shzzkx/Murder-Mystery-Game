@@ -1,7 +1,7 @@
-@import url("https://fonts.googleapis.com/css2?family=Pixelify+Sans&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Jersey+10&display=swap");
 :root { --cream: #F0E7D8; --ink: #0b0a0d; }
 /* Add static/background.png later; it appears automatically */
-body.game { background: var(--ink) url("background.png"); image-rendering: pixelated; font-family: "Pixelify Sans", monospace; }
+body.game { background: var(--ink) url("background.png"); image-rendering: pixelated; font-family: "Jersey 10", monospace; }
 .game main { margin: 0; }
 .game button, .hud a { font-family: inherit; color: var(--cream); }
 .box { position: fixed; left: 2vw; right: 2vw; bottom: 2vh; min-height: 24vh; z-index: 5; display: flex; flex-direction: column; justify-content: space-between; padding: 18px 56px 18px 24px; background: var(--ink); border: 5px solid var(--cream); outline: 4px solid var(--ink); font-size: 24px; }
