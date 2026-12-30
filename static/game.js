@@ -3,10 +3,15 @@ const next = document.getElementById("next");
 let pages = box ? [...box.querySelectorAll(".page")] : [];
 let i = 0;
 
+function lockSpots() {
+    document.querySelectorAll(".spot").forEach(spot => spot.disabled = !box.hidden);
+}
+
 function show() {
     pages.forEach((p, n) => p.hidden = n !== i);
     // No arrow on a last page that has a menu
     next.hidden = i === pages.length - 1 && "menu" in box.dataset;
+    lockSpots();
 }
 
 if (box) {
@@ -14,7 +19,7 @@ if (box) {
     next.onclick = () => {
         if (i < pages.length - 1) { i++; show(); }
         else if (box.dataset.next) location.href = box.dataset.next;
-        else box.hidden = true;
+        else { box.hidden = true; lockSpots(); }
     };
 }
 
@@ -37,7 +42,8 @@ document.querySelectorAll(".spot").forEach(spot => spot.onclick = async () => {
 });
 
 const toggle = document.getElementById("info-toggle");
-if (toggle) toggle.onclick = () => {
+if (toggle) {
     const info = document.getElementById("info");
-    info.hidden = !info.hidden;
-};
+    toggle.onclick = () => info.hidden = false;
+    document.getElementById("info-close").onclick = () => info.hidden = true;
+}

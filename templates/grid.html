@@ -1,3 +1,10 @@
-<div class="swl cards">
-    {% for n in cards %}<div class="img-container {{ n | lower | replace(' ', '-') }}"><h3>{{ n }}</h3></div>{% endfor %}
+<div class="card-grid">
+    {% for n in cards %}
+    <div class="card-item">
+        <div class="card-art">
+            <img src="/static/cards/{{ n | lower | replace(' ', '-') }}.png" alt="{{ n }}" onerror="this.remove()">
+        </div>
+        <p>{{ n }}</p>
+    </div>
+    {% endfor %}
 </div>

@@ -3,7 +3,7 @@ import sqlite3
 rooms = [
     (1, "Foyer", "It's a large place.", "Talk to the butler.", "Open the shoe closet.",
      "The butler says, 'If the librarian killed someone, they'd have used the wrench. Also, I'm sure the gardener would not have killed someone in the bedroom.'",
-     "The door to the shoe closet is locked. You don't have a key, but maybe you could open the door with the wrench. Maybe try looking for one."),
+     "The door to the shoe closet is locked. You don't have a key, but maybe you could open the door with a gun. Maybe try looking for one."),
     (2, "Bedroom", "It has a bed and a window.", "Look under the bed.", "Fold the blankets.",
      "You get down on the floor and look underneath the bed. Between the bedframe's slats and the carpet, someone has stashed the washing machine!",
      "You notice the bed is unmade, and it ticks you off. You decide to fold everything. However, the folds never quite look right to you, and in a fit of rage, you carefully unfold every item and place it back exactly where you found it."),

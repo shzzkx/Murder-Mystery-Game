@@ -2,7 +2,7 @@ import os
 import sqlite3
 from contextlib import closing
 
-from flask import Flask, redirect, render_template, request, session, url_for
+from flask import Flask, redirect, render_template, make_response, request, session, url_for
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY") or os.urandom(24)
@@ -150,15 +150,17 @@ def location():
 
     slug = room["location"].lower().replace(" ", "-")
     pages = [f"You enter the {room['location'].lower()}. {room['description']}"]
-    visited = session.get("visited", [])
-    if room["id"] not in visited:
+    if not request.cookies.get("seen_intro"):
         pages.append(INTRO)
-        session["visited"] = visited + [room["id"]]
 
     spots = [dict(spot, option=n, label=room[f"option_{n}"])
              for n, spot in enumerate(SPOTS.get(slug, DEFAULT_SPOTS), 1)]
-    return render_template("location.html", name=room["location"], pages=pages,
-                           spots=spots, image=room_image(slug))
+    page = make_response(render_template(
+        "location.html", name=room["location"], pages=pages,
+        spots=spots, image=room_image(slug)))
+    # Remember for a year, across rooms, cases and new games
+    page.set_cookie("seen_intro", "1", max_age=60 * 60 * 24 * 365)
+    return page
 
 
 @app.route("/clue", methods=["POST"])

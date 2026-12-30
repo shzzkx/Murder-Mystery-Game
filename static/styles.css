@@ -8,13 +8,6 @@
     --white: #F0E7D8;
 }
 
-/*FONTS*/
-@font-face {
-    font-family: HK Grotesk;
-    src: url("https://cdn.glitch.me/605e2a51-d45f-4d87-a285-9410ad350515%2FHKGrotesk-Regular.otf?v=1603136326027")
-        format("opentype");
-}
-
 /*SCROLLBAR*/
 html {
   -ms-overflow-style: none; /* Internet Explorer 10+ */
