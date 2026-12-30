@@ -201,6 +201,7 @@ def accuse(step):
         if step == "weapon":
             return redirect("/accuse/location")
         won = all(session.get(k) == v for k, v in case["answer"].items())
+        session["won"] = won
         return redirect("/winner" if won else "/loser")
 
     return render_template("accuse.html", step=step, choices=choices[step])
@@ -208,6 +209,8 @@ def accuse(step):
 
 @app.route("/winner")
 def winner():
+    if not session.get("won"):
+        return redirect("/")
     return render_template("winner.html")
 
 
