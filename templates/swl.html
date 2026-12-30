@@ -1,8 +1,8 @@
 {% extends "layout.html" %}
 {% block title %}Suspects, Weapons, Locations{% endblock %}
 {% block main %}
-{% macro card(name) %}<div class="img-container {{ name | lower | replace(' ', '-') }}"><h3>{{ name }}</h3></div>{% endmacro %}
-<div class="swl">
+{% macro card(name) %}<p class="entry">{{ name }}</p>{% endmacro %}
+<div class="swl list">
     <div class="locations_container">
         <h2>Locations</h2>
         <div class="locations">{% for n in locations %}{{ card(n) }}{% endfor %}</div>
